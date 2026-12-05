@@ -1,0 +1,155 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #7564b5;
+    --bg-color: #f5f3fc;
+    --card-bg: white;
+    --text-color: #302b42;
+    --border-color: #e4def2;
+    --shadow: 0 4px 12px #dcd7eb;
+}
+
+[data-theme="dark"] {
+    --primary-color: #b6a6f5;
+    --bg-color: #191827;
+    --card-bg: #29263b;
+    --text-color: white;
+    --border-color: #454057;
+    --shadow: 0 4px 12px #111;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg-color);
+    color: var(--text-color);
+    transition: 0.3s;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 20px 6%;
+    background: var(--card-bg);
+}
+
+header h1, .tagline {
+    color: var(--primary-color);
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    color: var(--text-color);
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: var(--primary-color);
+}
+
+button {
+    background: var(--primary-color);
+    color: white;
+    border: 0;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.8;
+}
+
+.welcome {
+    padding: 45px 6%;
+    line-height: 1.8;
+}
+
+.tagline {
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    padding: 10px 6% 45px;
+}
+
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: var(--shadow);
+    container-type: inline-size;
+    animation: slide 0.6s ease;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card:has(.card-icon) {
+    border-left: 5px solid var(--primary-color);
+}
+
+.announcement:has(span) {
+    background: var(--bg-color);
+}
+
+.card-icon {
+    font-size: 26px;
+}
+
+.card h3, .card p {
+    margin: 12px 0;
+}
+
+.card p {
+    line-height: 1.5;
+}
+
+.card span {
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+@container (max-width: 300px) {
+    .card { padding: 14px; }
+    .card h3 { font-size: 16px; }
+}
+
+@keyframes slide {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+footer {
+    text-align: center;
+    padding: 18px;
+    background: var(--card-bg);
+}
+
+@media (max-width: 650px) {
+    header { flex-direction: column; }
+    nav { flex-wrap: wrap; }
+    .dashboard { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+}
